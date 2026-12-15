@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+# i dati e i pesi non vanno nel repository: si scaricano o si rifanno
+dati/
+src/rilevatore_ai/encoder/
+*.parquet
+*.jsonl
+!esempi/*.jsonl

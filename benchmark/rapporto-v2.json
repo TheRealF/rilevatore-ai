@@ -1,0 +1,232 @@
+{
+ "versione": "2026-11-02-v2",
+ "soglie": {
+  "umano": 0.2782,
+  "generato": 0.8727
+ },
+ "misure": 16,
+ "val": {
+  "n": 565,
+  "auroc": 0.9233,
+  "accuratezza_0_5": 0.8478,
+  "decisi": 0.6513,
+  "accuratezza_decisi": 0.9185,
+  "falsi_positivi": 0.0206,
+  "generati_presi": 0.2212,
+  "generati_dati_per_umani": 0.1018
+ },
+ "test": {
+  "n": 519,
+  "auroc": 0.901,
+  "accuratezza_0_5": 0.8304,
+  "decisi": 0.6724,
+  "accuratezza_decisi": 0.9026,
+  "falsi_positivi": 0.025,
+  "generati_presi": 0.201,
+  "generati_dati_per_umani": 0.1307
+ },
+ "test_per_fonte": {
+  "capybara": {
+   "n": 103,
+   "auroc": null,
+   "accuratezza_0_5": 0.4951,
+   "decisi": 0.2913,
+   "accuratezza_decisi": 0.2,
+   "falsi_positivi": null,
+   "generati_presi": 0.0583,
+   "generati_dati_per_umani": 0.233
+  },
+  "mc4": {
+   "n": 138,
+   "auroc": null,
+   "accuratezza_0_5": 0.9783,
+   "decisi": 0.9493,
+   "accuratezza_decisi": 0.9924,
+   "falsi_positivi": 0.0072,
+   "generati_presi": null,
+   "generati_dati_per_umani": null
+  },
+  "tagengo": {
+   "n": 96,
+   "auroc": null,
+   "accuratezza_0_5": 0.9271,
+   "decisi": 0.375,
+   "accuratezza_decisi": 0.9444,
+   "falsi_positivi": null,
+   "generati_presi": 0.3542,
+   "generati_dati_per_umani": 0.0208
+  },
+  "wikipedia": {
+   "n": 145,
+   "auroc": null,
+   "accuratezza_0_5": 0.9586,
+   "decisi": 0.9103,
+   "accuratezza_decisi": 0.9924,
+   "falsi_positivi": 0.0069,
+   "generati_presi": null,
+   "generati_dati_per_umani": null
+  }
+ },
+ "test_per_genere": {
+  "conversazionale": {
+   "n": 236,
+   "auroc": 0.6004,
+   "accuratezza_0_5": 0.6653,
+   "decisi": 0.3644,
+   "accuratezza_decisi": 0.6279,
+   "falsi_positivi": 0.1622,
+   "generati_presi": 0.201,
+   "generati_dati_per_umani": 0.1307
+  },
+  "enciclopedico": {
+   "n": 145,
+   "auroc": null,
+   "accuratezza_0_5": 0.9586,
+   "decisi": 0.9103,
+   "accuratezza_decisi": 0.9924,
+   "falsi_positivi": 0.0069,
+   "generati_presi": null,
+   "generati_dati_per_umani": null
+  },
+  "web": {
+   "n": 138,
+   "auroc": null,
+   "accuratezza_0_5": 0.9783,
+   "decisi": 0.9493,
+   "accuratezza_decisi": 0.9924,
+   "falsi_positivi": 0.0072,
+   "generati_presi": null,
+   "generati_dati_per_umani": null
+  }
+ },
+ "benchmark": {
+  "chic": {
+   "n": 483,
+   "auroc": 0.9848,
+   "accuratezza_0_5": 0.9545,
+   "decisi": 0.4865,
+   "accuratezza_decisi": 0.9915,
+   "falsi_positivi": 0.0,
+   "generati_presi": 0.3373,
+   "generati_dati_per_umani": 0.0079
+  },
+  "desegma": {
+   "n": 1000,
+   "auroc": 0.6239,
+   "accuratezza_0_5": 0.514,
+   "decisi": 0.929,
+   "accuratezza_decisi": 0.5274,
+   "falsi_positivi": 0.002,
+   "generati_presi": 0.0,
+   "generati_dati_per_umani": 0.876
+  },
+  "dice": {
+   "n": 1000,
+   "auroc": 0.9999,
+   "accuratezza_0_5": 0.788,
+   "decisi": 0.508,
+   "accuratezza_decisi": 0.9843,
+   "falsi_positivi": 0.0,
+   "generati_presi": 0.0,
+   "generati_dati_per_umani": 0.016
+  },
+  "semeval": {
+   "n": 1000,
+   "auroc": 0.9926,
+   "accuratezza_0_5": 0.677,
+   "decisi": 0.582,
+   "accuratezza_decisi": 0.8574,
+   "falsi_positivi": 0.0,
+   "generati_presi": 0.0,
+   "generati_dati_per_umani": 0.166
+  }
+ },
+ "benchmark_per_lunghezza": {
+  "fino a 150 parole": {
+   "n": 172,
+   "auroc": 0.713,
+   "accuratezza_0_5": 0.186,
+   "decisi": 0.657,
+   "accuratezza_decisi": 0.0885,
+   "falsi_positivi": 0.0,
+   "generati_presi": 0.0,
+   "generati_dati_per_umani": 0.6358
+  },
+  "150-500 parole": {
+   "n": 3123,
+   "auroc": 0.8984,
+   "accuratezza_0_5": 0.7112,
+   "decisi": 0.627,
+   "accuratezza_decisi": 0.7814,
+   "falsi_positivi": 0.0,
+   "generati_presi": 0.0535,
+   "generati_dati_per_umani": 0.2692
+  },
+  "oltre 500 parole": {
+   "n": 188,
+   "auroc": null,
+   "accuratezza_0_5": 0.9947,
+   "decisi": 0.9734,
+   "accuratezza_decisi": 0.9945,
+   "falsi_positivi": 0.0053,
+   "generati_presi": null,
+   "generati_dati_per_umani": null
+  }
+ },
+ "confronti": {
+  "Binoculars da solo": {
+   "chic": 0.9611,
+   "desegma": 0.6862,
+   "dice": 0.9999,
+   "semeval": 0.8568
+  },
+  "Fast-DetectGPT da solo": {
+   "chic": 0.7851,
+   "desegma": 0.6212,
+   "dice": 0.9986,
+   "semeval": 0.7132
+  },
+  "Sorpresa media (perplessità)": {
+   "chic": 0.9747,
+   "desegma": 0.5395,
+   "dice": 1.0,
+   "semeval": 0.9944
+  },
+  "Epanortosi da sola (densità)": {
+   "chic": 0.488,
+   "desegma": 0.5031,
+   "dice": 0.4607,
+   "semeval": 0.4736
+  },
+  "Calchi da soli (densità)": {
+   "chic": 0.9379,
+   "desegma": 0.5286,
+   "dice": 0.5529,
+   "semeval": 0.7672
+  },
+  "Solo stile (epanortosi, calchi, formule)": {
+   "chic": 0.8386,
+   "desegma": 0.548,
+   "dice": 0.4507,
+   "semeval": 0.6752
+  }
+ },
+ "pesi": {
+  "lm_nll_ese": -2.8907,
+  "lm_nll_oss": 1.6288,
+  "lm_xent": -1.4601,
+  "lm_binoculars": -1.3283,
+  "lm_top10": -1.142,
+  "lm_frasi_cv": -0.7255,
+  "lm_entropia": -0.6997,
+  "calchi_x1000": 0.5346,
+  "lm_top1": -0.4912,
+  "lm_frasi_max": 0.4037,
+  "lm_nll_std": 0.3072,
+  "lm_logrango": 0.2035,
+  "lm_fastdetect": -0.19,
+  "epa_x1000": 0.17,
+  "formule_x1000": -0.118,
+  "sup_x1000": -0.0748
+ }
+}

@@ -1,0 +1,13 @@
+Poco, e lo dico io che l'ho scritto. Ho fatto scrivere dodici testi italiani a
+dei modelli, senza dirgli cosa stavo misurando. La regex ci ha trovato zero
+epanortosi. Io leggendoli ne ho trovate quattro. Tipo questa: «Non serve nessuna
+esperienza precedente, serve voglia di guardare le cose.»
+
+Gli sfugge perché il verbo è «serve» invece di «è». Nel paper l'avevo già
+scritto: quel canale ha recall 0,52, e sul testo scritto da una persona la
+precisione scende a 0,17.
+
+La skill invece le ha trovate tutte e quattro, perché a leggerla è un modello.
+
+Occhio allo zero. Vuol dire che il rilevatore non ha trovato la forma che sa
+cercare. Del resto del tuo testo non sa niente.
