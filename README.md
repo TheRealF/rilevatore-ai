@@ -81,8 +81,8 @@ Su claude.ai puoi aggiungere un connettore personalizzato con questo indirizzo:
 https://affaricomplicati.it/api/mcp/rilevatore
 ```
 
-Ha gli stessi strumenti ed è gratuito, con un tetto di analisi al minuto. In
-questo caso il testo passa dal nostro server, che non lo salva.
+Ha gli stessi strumenti, e il controllo di stile è gratuito. In questo caso il
+testo passa dal nostro server, che non lo salva.
 
 ### L'hook di Claude Code
 
