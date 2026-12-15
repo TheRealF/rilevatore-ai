@@ -4,10 +4,10 @@
 #
 #   /workspace/rilevatore/addestramento/gpu/tutto.sh
 #
-# Si aspetta in /workspace/dati quello che il Mac ha già (umani.jsonl,
-# generati_pubblici.jsonl, generati_locali.jsonl, notizie_generate.jsonl,
-# benchmark.jsonl, misure.parquet) e lascia in /workspace i modelli e i
-# rapporti. Alla fine scrive /workspace/FATTO.
+# Si aspetta il repository in /workspace/rilevatore e, se ci sono, i due
+# benchmark che non stanno su Hugging Face in /workspace/dati (desegma/ e
+# chic.zip, vedi il README). Tutto il resto lo scarica e lo genera qui. Lascia
+# in /workspace i modelli e i rapporti, e alla fine scrive /workspace/FATTO.
 #
 # Ogni passo riprende da dove era arrivato: se il pod si ferma, si rilancia.
 set -uo pipefail
@@ -20,6 +20,12 @@ cd "$A"
 
 passo() { echo; echo "=== $(date +%H:%M:%S) $*"; }
 
+passo "preparazione"
+python -c "import vllm, rilevatore_ai" 2>/dev/null || pip install -q -e "/workspace/rilevatore[addestramento]" vllm
+
+passo "fonti da Hugging Face e benchmark"
+[ -s "$D/umani.jsonl" ] || python dati.py scarica "$D"
+
 passo "notizie umane: 40 frammenti di mC4, fino a 400 per testata"
 NOTIZIE_FRAMMENTI=40 NOTIZIE_PER_TESTATA=400 NOTIZIE_QUANTE=16000 python dati.py notizie "$D"
 
@@ -28,6 +34,12 @@ for m in qwen3-4b-2507 qwen3-14b gpt-oss-20b mistral-nemo-12b gemma-3-12b llama-
   python gpu/genera_vllm.py "$D" "$m" || echo "[!] $m non è andato: si continua con gli altri"
 done
 wc -l "$D/notizie_generate.jsonl"
+
+passo "generazione: voci, testi web, temi e post sugli stessi titoli dei testi umani"
+for m in qwen3-4b-2507 qwen3-14b gpt-oss-20b mistral-nemo-12b gemma-3-12b llama-3.1-8b mistral-small-3.2-24b phi-4; do
+  python gpu/genera_generi_vllm.py "$D" "$m" || echo "[!] $m non è andato: si continua con gli altri"
+done
+wc -l "$D/generati_locali.jsonl"
 
 passo "filtro di perplessità, come DeSegMa"
 python gpu/perplessita.py "$D"

@@ -160,11 +160,17 @@ def scarica(c: Path):
     scrivi(gen, c / "generati_pubblici.jsonl")
 
     # --- benchmark -----------------------------------------------------------
+    # DeSegMa-IT e CHIC non stanno su Hugging Face: si scaricano a mano (vedi
+    # il README) e, se mancano, il benchmark si fa senza di loro.
     bench = []
-    d = pd.read_csv(c / "desegma" / "desegma-it.subTaskA.with_labels.test.1117_1835.csv")
-    for r in d.itertuples():
-        bench.append(riga(r.text, r.label, "desegma", "giornalistico",
-                          "umano" if r.label == 0 else "2025 (ANITA, Llama-3.3-70B, Minerva-7B, Gemma-3-27B)", "desegma"))
+    desegma = c / "desegma" / "desegma-it.subTaskA.with_labels.test.1117_1835.csv"
+    if desegma.exists():
+        d = pd.read_csv(desegma)
+        for r in d.itertuples():
+            bench.append(riga(r.text, r.label, "desegma", "giornalistico",
+                              "umano" if r.label == 0 else "2025 (ANITA, Llama-3.3-70B, Minerva-7B, Gemma-3-27B)", "desegma"))
+    else:
+        print(f"[!] manca {desegma}: niente DeSegMa-IT nel benchmark")
 
     se = pd.concat([pd.read_parquet(p) for p in [hf_hub_download("d0rj/SemEval2024-task8", f, repo_type="dataset")
                                                   for f in ("subtaskA_multilingual/test-00000-of-00001.parquet",)]])
@@ -181,15 +187,19 @@ def scarica(c: Path):
                 bench.append(riga(j["text"], j["label"], "dice", "giornalistico",
                                   "umano" if j["label"] == 0 else j.get("model", "llama-3.1-405b"), "dice"))
 
-    with zipfile.ZipFile(c / "chic.zip") as z:
-        for nome in z.namelist():
-            base = nome.rsplit("/", 1)[-1]
-            if not base.endswith(".txt"):
-                continue
-            t = z.read(nome).decode("utf-8", errors="replace")
-            umano = base.startswith("HUM_")
-            bench.append(riga(t, 0 if umano else 1, "chic", "saggio", "umano" if umano else "gpt-3.5", "chic",
-                              gruppo=base.split("_", 1)[1]))
+    chic = c / "chic.zip"
+    if chic.exists():
+        with zipfile.ZipFile(chic) as z:
+            for nome in z.namelist():
+                base = nome.rsplit("/", 1)[-1]
+                if not base.endswith(".txt"):
+                    continue
+                t = z.read(nome).decode("utf-8", errors="replace")
+                umano = base.startswith("HUM_")
+                bench.append(riga(t, 0 if umano else 1, "chic", "saggio", "umano" if umano else "gpt-3.5", "chic",
+                                  gruppo=base.split("_", 1)[1]))
+    else:
+        print(f"[!] manca {chic}: niente CHIC nel benchmark")
     scrivi(bench, c / "benchmark.jsonl")
 
 
