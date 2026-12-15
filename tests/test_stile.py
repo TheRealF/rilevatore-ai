@@ -64,7 +64,9 @@ def test_l_hook_legge_solo_l_ultima_risposta(tmp_path):
         {"type": "user", "message": {"role": "user", "content": "scrivimi un post"}},
         {"type": "assistant", "message": {"role": "assistant", "content": [
             {"type": "text", "text": "Uno."}, {"type": "tool_use", "id": "x", "name": "Read", "input": {}}]}},
-        {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "x"}]}},
+        {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "x"},
+                                                                 {"type": "text", "text": "avviso di sistema"}]}},
+        {"type": "user", "isMeta": True, "message": {"role": "user", "content": "riga di servizio"}},
         {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Due."}]}},
     ])
     assert hook.ultima_risposta(p) == "Uno.\n\nDue."

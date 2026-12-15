@@ -34,6 +34,11 @@ CODICE = re.compile(r"```.*?```", re.S)
 CODICE_IN_LINEA = re.compile(r"`[^`\n]*`")
 LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 TABELLA = re.compile(r"^\s*\|.*\|\s*$", re.M)
+# La forma del markdown: chi legge la risposta la vede già resa, e un
+# grassetto in chat non dice niente su chi ha scritto.
+ENFASI = re.compile(r"\*\*|__")
+TESTATA = re.compile(r"^\s{0,3}#{1,6}\s+", re.M)
+PUNTO_ELENCO = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+", re.M)
 
 
 def prosa(testo: str) -> str:
@@ -42,6 +47,9 @@ def prosa(testo: str) -> str:
     t = CODICE_IN_LINEA.sub(" ", t)
     t = LINK.sub(r"\1", t)
     t = TABELLA.sub(" ", t)
+    t = ENFASI.sub("", t)
+    t = TESTATA.sub("", t)
+    t = PUNTO_ELENCO.sub("", t)
     return t.strip()
 
 
@@ -70,13 +78,20 @@ def ultima_risposta(percorso: str) -> str:
             pezzi[:0] = _testi(msg.get("content"))
         elif ruolo == "user":
             contenuto = msg.get("content")
-            # I risultati degli strumenti arrivano come messaggi «user»: non
-            # sono l'utente che parla, si va oltre.
-            if isinstance(contenuto, list) and all(
-                    isinstance(b, dict) and b.get("type") == "tool_result" for b in contenuto):
+            # I risultati degli strumenti arrivano come messaggi «user», a
+            # volte con un avviso di sistema accanto, e così le righe di
+            # servizio (isMeta): non sono l'utente che parla, si va oltre.
+            if r.get("isMeta") or (isinstance(contenuto, list) and any(
+                    isinstance(b, dict) and b.get("type") == "tool_result" for b in contenuto)):
                 continue
             break
-    return "\n\n".join(p for p in pezzi if p.strip())
+    # La stessa risposta può comparire due volte nella trascrizione.
+    visti, unici = set(), []
+    for p in pezzi:
+        if p.strip() and p not in visti:
+            visti.add(p)
+            unici.append(p)
+    return "\n\n".join(unici)
 
 
 def _probabilita(testo: str) -> Optional[dict]:
