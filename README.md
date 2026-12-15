@@ -85,8 +85,10 @@ Su claude.ai puoi aggiungere un connettore personalizzato con questo indirizzo:
 https://affaricomplicati.it/api/mcp/rilevatore
 ```
 
-Ha gli stessi strumenti, e il controllo di stile è gratuito. In questo caso il
-testo passa dal nostro server, che non lo salva.
+Ha gli stessi strumenti ed è gratuito. L'analisi con la percentuale accetta
+testi fino a 500 parole e ha un tetto di analisi al minuto, condiviso da tutti
+quelli che la usano. Per i testi più lunghi c'è la versione locale, che non ha
+limiti. In questo caso il testo passa dal nostro server, che non lo salva.
 
 ### L'hook di Claude Code
 
