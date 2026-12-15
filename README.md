@@ -69,6 +69,10 @@ Il server ha due strumenti:
 | `rilevatore_analizza` | la probabilità, la fascia e le spie | qualche secondo |
 | `rilevatore_controlla_stile` | solo le spie e l'Indice di epanortosi, senza modello | millisecondi |
 
+All'avvio il server scarica i modelli su disco, li carica in memoria alla prima
+analisi (circa 2 GB) e li libera dopo 15 minuti senza analisi. Così anche dieci
+sessioni aperte insieme non pesano sul computer.
+
 Il server chiede al modello di controllare i testi in italiano che scrive per te
 e di riportarti la percentuale. Se la fascia è «generato» o «incerto», il
 modello riscrive le frasi segnalate e controlla di nuovo.

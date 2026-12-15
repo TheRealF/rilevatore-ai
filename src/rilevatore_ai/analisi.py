@@ -87,9 +87,48 @@ _enc = None
 _enc_provato = False
 
 
+_ultimo_uso = 0.0
+_guardiano = None
+
+
+def _libera_quando_fermo() -> None:
+    """Con RILEVATORE_LIBERA_DOPO=secondi, toglie i modelli dalla memoria
+    quando nessuno analizza da tanto. Serve al server MCP: ogni sessione di un
+    client ne avvia uno, e dieci sessioni non devono tenere dieci copie da 2 GB."""
+    global _lm, _enc, _enc_provato
+    while True:
+        time.sleep(30)
+        dopo = float(os.getenv("RILEVATORE_LIBERA_DOPO", "0") or 0)
+        with _lock:
+            if _lm is not None and dopo and time.time() - _ultimo_uso > dopo:
+                import gc
+
+                _lm, _enc, _enc_provato = None, None, False
+                gc.collect()
+                logger.info("modelli tolti dalla memoria dopo %.0f secondi fermi", dopo)
+
+
+def scarica_modelli() -> None:
+    """Scarica i due modelli su disco senza caricarli in memoria: la prima
+    analisi non aspetta la rete e intanto non occupa niente."""
+    try:
+        from huggingface_hub import snapshot_download
+
+        from .misure_lm import ESECUTORE, OSSERVATORE
+
+        for m in (OSSERVATORE, ESECUTORE):
+            snapshot_download(m, allow_patterns=["*.json", "*.safetensors", "*.txt", "merges.txt", "vocab.json"])
+    except Exception as e:  # noqa: BLE001
+        logger.error("download dei modelli non riuscito: %s", type(e).__name__)
+
+
 def modello_linguistico():
-    global _lm
+    global _lm, _ultimo_uso, _guardiano
     with _lock:
+        _ultimo_uso = time.time()
+        if _guardiano is None and float(os.getenv("RILEVATORE_LIBERA_DOPO", "0") or 0):
+            _guardiano = threading.Thread(target=_libera_quando_fermo, daemon=True)
+            _guardiano.start()
         if _lm is None:
             import torch
             from transformers.utils import logging as hf_logging
@@ -300,6 +339,8 @@ def analizza(testo: str, genere: Optional[str] = None, completo: bool = False) -
             out_frasi.append({"inizio": a, "fine": b,
                               "prevedibilita": round(1 - (s - lo) / (hi - lo), 3) if hi > lo else 0.5})
 
+    global _ultimo_uso
+    _ultimo_uso = time.time()
     f = fascia(p)
     return {
         "versione": MODELLO["versione"],

@@ -9,8 +9,11 @@ skill o un prompt scritti per uno valgono anche per l'altro:
   rilevatore_controlla_stile   le spie di stile, in millisecondi
   rilevatore_analizza          la probabilità che il testo sia generato
 
-Al primo avvio scarica i due modelli (circa 1 GB) in un filo a parte, così la
-prima analisi non aspetta. RILEVATORE_SCALDA=0 lo spegne.
+All'avvio scarica su disco i due modelli (circa 1 GB, solo la prima volta) in
+un filo a parte, senza caricarli: li carica la prima analisi e li toglie dalla
+memoria dopo 15 minuti senza analisi (RILEVATORE_LIBERA_DOPO, in secondi). Ogni
+sessione del client avvia un server suo, e così dieci sessioni aperte non
+tengono dieci copie dei modelli. RILEVATORE_SCALDA=0 spegne il download.
 """
 from __future__ import annotations
 
@@ -117,8 +120,9 @@ async def analizza(
 def main() -> None:
     # Su stdio lo stdout è il canale del protocollo: i log vanno su stderr.
     logging.basicConfig(level=os.getenv("LOG_LEVEL", "WARNING"), stream=sys.stderr)
+    os.environ.setdefault("RILEVATORE_LIBERA_DOPO", "900")
     if os.getenv("RILEVATORE_SCALDA", "1") != "0":
-        threading.Thread(target=analisi.scalda, daemon=True).start()
+        threading.Thread(target=analisi.scarica_modelli, daemon=True).start()
     mcp.run()
 
 
