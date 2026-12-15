@@ -129,7 +129,8 @@ def messaggio(v: dict) -> str:
         parti.append(f"{round(m['probabilita'] * 100)}% generato ({m['fascia']}) ·")
     if ev:
         esempi = ", ".join("«" + " ".join(e["pezzo"].split())[:50] + "»" for e in ev[:3])
-        parti.append(f"{len(ev)} spie · {esempi}" + (", ..." if len(ev) > 3 else ""))
+        quante = "1 spia" if len(ev) == 1 else f"{len(ev)} spie"
+        parti.append(f"{quante} · {esempi}" + (", ..." if len(ev) > 3 else ""))
     else:
         parti.append("nessuna spia di stile")
     return " ".join(parti)
